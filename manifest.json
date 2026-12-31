@@ -1,0 +1,13 @@
+{
+  "name": "Chess Coach: why do I keep losing?",
+  "short_name": "Chess Coach",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#4a1420",
+  "theme_color": "#4a1420",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
