@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why do I keep losing? Chess coach</title>
+<meta name="description" content="Type your Chess.com username and find out why you lose. Free, nothing to install.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zilla+Slab:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="ask">
+    <h1>Why do I keep losing?</h1>
+    <p>Type your Chess.com username. You'll see what goes wrong in your last 100 games.</p>
+    <form id="form">
+      <label for="username">Chess.com username</label>
+      <div class="field">
+        <input id="username" name="player" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="message">
+        <button>Check my games</button>
+      </div>
+      <p id="message" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <div id="result" hidden>
+    <section class="answers">
+      <h2 id="title" tabindex="-1"></h2>
+      <ul id="findings"></ul>
+      <button id="share" type="button">Copy link to this result</button>
+    </section>
+
+    <section class="games">
+      <h2>Every game, newest first</h2>
+      <p class="key">
+        <span><i class="square white"></i> You had White</span>
+        <span><i class="square black"></i> You had Black</span>
+        <span><i class="square white"><b class="fallen">♚</b></i> You lost</span>
+        <span><i class="square white">½</i> Draw</span>
+      </p>
+      <div id="board"></div>
+      <p id="detail" aria-live="polite">Tap a square to see that game.</p>
+    </section>
+
+    <section class="openings">
+      <h2>Your openings</h2>
+      <table>
+        <thead><tr><th scope="col">Opening</th><th scope="col">Games</th><th scope="col">Lost</th></tr></thead>
+        <tbody id="openings"></tbody>
+      </table>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Uses the public game lists from Chess.com. This site is not connected to or approved by Chess.com. Your games are checked on your own phone or computer and are not saved.</p>
+</footer>
+<script src="games.js"></script>
+<script src="patterns.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
