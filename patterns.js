@@ -59,7 +59,24 @@ function openingPattern(games) {
   };
 }
 
-const PATTERNS = [clockPattern, colourPattern, openingPattern];
+
+function afterLossPattern(games) {
+  // games[0] is the newest, so games[i] was played right after games[i + 1].
+  const next = games.filter((game, i) => games[i + 1]?.result === "lost");
+  if (next.length < 15) return null; // too few games to be sure
+  const lost = next.filter((game) => game.result === "lost").length;
+  const share = percent(lost, next.length);
+  if (share < 50) return null; // not a problem
+  return {
+    size: share,
+    headline: `After a loss, you lose the next game ${share}% of the time.`,
+    advice: "Take a 10-minute break after a loss before you play again.",
+  };
+}
+
+
+const PATTERNS = [clockPattern, colourPattern, openingPattern, afterLossPattern];
+
 
 function findPatterns(games) {
   return PATTERNS.map((pattern) => pattern(games))
