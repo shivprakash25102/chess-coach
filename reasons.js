@@ -1,5 +1,6 @@
 // Explains why a move was bad, using only facts it can check on the board.
 import { Chess } from "./chess.js";
+import { winningChance } from "./engine.js";
 
 const NAMES = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
 const WORTH = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
@@ -109,5 +110,7 @@ export function reasonFor(move, before, after, other = "your opponent") {
   }
   const missed = pointsWon(move.before, before[0].line);
   if (missed >= 1 && missed > taken) return { kind: "missedWin", text: `It misses ${best.san}, which soon wins ${amount(missed)}.` };
-  return { kind: "other", text: reply ? `The strongest answer is ${reply.played.san}.` : "" };
+  const from = Math.round(winningChance(before[0]));
+  const to = Math.round(100 - winningChance(after[0]));
+  return { kind: "other", text: `The winning chance drops from ${from}% to ${to}%${reply ? `, and the best answer is ${reply.played.san}` : ""}.` };
 }

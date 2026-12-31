@@ -13,4 +13,6 @@ showDue();
 openSharedResult();
 
 // Keeps a copy of the site, so it also opens without internet.
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {}); // some browsers don't allow it, and the site works without it
+}
