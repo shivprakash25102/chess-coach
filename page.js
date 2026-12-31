@@ -32,7 +32,7 @@ function describe(game) {
 function showBoard(games) {
   const board = get("board");
   board.replaceChildren();
-  get("detail").textContent = "Tap a square to see that game.";
+  get("detail").textContent = "Tap a square to see that game and check its moves.";
   for (const game of games) {
     const square = make("button", game.result === "drew" ? "½" : "", `square ${game.colour}`);
     square.type = "button";
@@ -46,7 +46,14 @@ function showBoard(games) {
       link.href = game.address;
       link.target = "_blank";
       link.rel = "noopener";
-      get("detail").replaceChildren(describe(game) + " ", link);
+      const checkMoves = make("button", "Check every move");
+      checkMoves.type = "button";
+      checkMoves.onclick = () => reviewGame({
+        pgn: game.pgn,
+        colour: game.colour,
+        title: `You against ${game.opponent}`,
+      });
+      get("detail").replaceChildren(make("p", describe(game)), checkMoves, link);
     };
     board.append(square);
   }

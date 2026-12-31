@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zilla+Slab:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main>
@@ -23,6 +23,41 @@
       </div>
       <p id="message" aria-live="polite"></p>
     </form>
+    <details>
+      <summary>Or paste one game from any website</summary>
+      <form id="paste-form">
+        <label for="pgn">The game in PGN format</label>
+        <textarea id="pgn" rows="6" spellcheck="false" aria-describedby="paste-message"></textarea>
+        <fieldset>
+          <legend>You played</legend>
+          <label><input type="radio" name="side" value="white" checked> White</label>
+          <label><input type="radio" name="side" value="black"> Black</label>
+        </fieldset>
+        <button>Check every move</button>
+        <p id="paste-message" class="problem" aria-live="polite"></p>
+      </form>
+    </details>
+  </section>
+
+  <section id="review" hidden>
+    <h2 id="review-title"></h2>
+    <p id="review-status" aria-live="polite"></p>
+    <div id="review-body" hidden>
+      <svg id="position" viewBox="0 0 360 360" role="img"></svg>
+      <div>
+        <div id="moments"></div>
+        <h3 id="move" aria-live="polite"></h3>
+        <p id="note"></p>
+        <p id="chance"></p>
+        <svg id="graph" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <label for="slider">Move through the game</label>
+        <input type="range" id="slider" min="0" step="1">
+        <div class="steps">
+          <button id="back" type="button">Back</button>
+          <button id="next" type="button">Next</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <div id="result" hidden>
@@ -41,7 +76,7 @@
         <span><i class="square white">½</i> Draw</span>
       </p>
       <div id="board"></div>
-      <p id="detail" aria-live="polite">Tap a square to see that game.</p>
+      <div id="detail" aria-live="polite"></div>
     </section>
 
     <section class="openings">
@@ -54,10 +89,13 @@
   </div>
 </main>
 <footer>
-  <p>Uses the public game lists from Chess.com. This site is not connected to or approved by Chess.com. Your games are checked on your own phone or computer and are not saved.</p>
+  <p>Uses the public game lists from Chess.com. This site is not connected to or approved by Chess.com. Your games are checked on your own phone or computer and are not saved. Moves are checked by <a href="https://github.com/nmrugg/stockfish.js">Stockfish</a>, a free chess engine (<a href="licences.txt">licences</a>).</p>
 </footer>
-<script src="games.js"></script>
-<script src="patterns.js"></script>
-<script src="page.js"></script>
+<script src="games.js?v=2"></script>
+<script src="patterns.js?v=2"></script>
+<script src="labels.js?v=2"></script>
+<script src="pieces.js?v=2"></script>
+<script src="page.js?v=2"></script>
+<script type="module" src="review.js?v=2"></script>
 </body>
 </html>

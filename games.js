@@ -52,6 +52,7 @@ function readGame(game, player) {
     clock: clockLeft(game, colour),
     opening: openingName(game),
     address: game.url,
+    pgn: game.pgn,
   };
 }
 
